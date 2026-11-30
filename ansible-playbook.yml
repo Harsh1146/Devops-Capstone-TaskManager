@@ -1,0 +1,13 @@
+---
+- name: Deploy Simple DevOps Notes App
+  hosts: all
+  become: yes
+  tasks:
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: yes
+
+    - name: Run Notes App Container
+      command: docker run -d -p 5000:5000 --name notes-app simple-devops-notes:latest
